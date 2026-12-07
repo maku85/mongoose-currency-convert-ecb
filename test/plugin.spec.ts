@@ -57,3 +57,19 @@ describe("createEcbGetRate", () => {
     await expect(getRate("EUR", "USD")).to.be.rejectedWith(Error);
   });
 });
+
+describe("public API", () => {
+  it("should export the factory, error classes and historical codes", () => {
+    expect(pluginModule.createEcbGetRate).to.be.a("function");
+    for (const ErrorClass of [
+      pluginModule.EcbDateOutOfRangeError,
+      pluginModule.EcbInvalidCurrencyError,
+      pluginModule.EcbNetworkError,
+      pluginModule.EcbRateNotFoundError,
+      pluginModule.EcbUnsupportedConversionError,
+    ]) {
+      expect(new ErrorClass("x")).to.be.instanceOf(Error);
+    }
+    expect(pluginModule.HISTORICAL_CURRENCY_CODES).to.include("ITL");
+  });
+});

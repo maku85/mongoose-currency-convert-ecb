@@ -145,6 +145,34 @@ describe("FetchRates utility", () => {
     return expect(getRateFromECB("EUR", "USD")).to.eventually.be.rejectedWith(/timed out after/);
   });
 
+  it("should abort the request after timeoutMs", () => {
+    (global as Record<string, unknown>).fetch = (_url: string, init: RequestInit) =>
+      new Promise((_resolve, reject) => {
+        init.signal?.addEventListener("abort", () => {
+          const err = new Error("The operation was aborted.");
+          err.name = "AbortError";
+          reject(err);
+        });
+      });
+
+    return expect(getRateFromECB("EUR", "USD", undefined, 5)).to.eventually.be.rejectedWith(
+      /timed out after 5ms/,
+    );
+  });
+
+  it("should retry after a 5xx response", async () => {
+    let calls = 0;
+    (global as Record<string, unknown>).fetch = async () =>
+      (++calls === 1
+        ? { ok: false, status: 503, statusText: "Service Unavailable" }
+        : { ok: true, status: 200, text: async () => sdmxXml("1.12") }) as unknown as Response;
+
+    const rate = await getRateFromECB("EUR", "USD", undefined, 1000, 1, 0);
+
+    expect(calls).to.equal(2);
+    expect(rate).to.be.closeTo(1.12, 0.0001);
+  });
+
   it("should throw for invalid currency code (too short)", () => {
     return expect(getRateFromECB("US", "EUR")).to.eventually.be.rejectedWith(
       'Invalid currency code: "US"',
