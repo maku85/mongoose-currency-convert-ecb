@@ -1,4 +1,4 @@
-import type { GetRateFn } from "mongoose-currency-convert";
+import type { GetRateFn } from "./types";
 
 import {
   type EcbGetRateOptions,
@@ -17,7 +17,7 @@ export {
   EcbRateNotFoundError,
   EcbUnsupportedConversionError,
 };
-export type { EcbGetRateOptions };
+export type { EcbGetRateOptions, GetRateFn };
 export { HISTORICAL_CURRENCY_CODES } from "./utils/staticRates";
 
 /**

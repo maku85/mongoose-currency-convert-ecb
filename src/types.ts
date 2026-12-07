@@ -1,3 +1,6 @@
+// Mirrors mongoose-currency-convert's GetRateFn: its root entry stopped exporting it after 0.1.x.
+export type GetRateFn = (from: string, to: string, date?: Date) => Promise<number>;
+
 export interface EcbGetRateOptions {
   timeoutMs?: number;
   retries?: number;

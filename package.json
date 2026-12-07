@@ -51,7 +51,7 @@
     "coverage": "TS_NODE_PROJECT=tsconfig.test.json nyc mocha --config .mocharc.json"
   },
   "peerDependencies": {
-    "mongoose-currency-convert": "^0.1.0"
+    "mongoose-currency-convert": "^0.1.0 || ^0.2.0 || ^1.0.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.2.5",
