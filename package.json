@@ -54,25 +54,25 @@
     "mongoose-currency-convert": "^0.1.0 || ^0.2.0 || ^1.0.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.2.5",
-    "@commitlint/config-conventional": "^20.0.0",
-    "@types/chai": "^5.2.2",
+    "@biomejs/biome": "^2.6.10",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@types/chai": "^5.2.3",
     "@types/chai-as-promised": "^8.0.2",
     "@types/mocha": "^10.0.10",
-    "@types/node": "^24.7.0",
-    "chai": "^6.2.0",
+    "@types/node": "^22.20.7",
+    "chai": "^6.3.0",
     "chai-as-promised": "^8.0.2",
-    "commit-and-tag-version": "^12.6.1",
-    "commitlint": "^20.1.0",
+    "commit-and-tag-version": "^13.5.0",
+    "commitlint": "^21.3.0",
     "husky": "^9.1.7",
-    "mocha": "^11.7.4",
-    "nyc": "^17.1.0",
+    "mocha": "^12.0.3",
+    "nyc": "^18.0.0",
     "ts-node": "^10.9.2",
-    "tsup": "^8.5.1",
+    "tsup": "^9.0.0",
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "fast-xml-parser": "^5.5.5"
+    "fast-xml-parser": "^5.12.1"
   },
   "engines": {
     "node": ">=22.0.0"
