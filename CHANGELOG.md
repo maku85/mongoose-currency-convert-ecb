@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.2.0](https://github.com/maku85/mongoose-currency-convert-ecb/compare/v0.1.4...v0.2.0) (2026-12-07)
+
+### ⚠ BREAKING CHANGES
+
+* the minimum supported Node.js version is now 22.
+
+### Features
+
+* require Node.js 22 or later ([166a4b3](https://github.com/maku85/mongoose-currency-convert-ecb/commit/166a4b3bbb09346f773be299c562d3da97fc077b))
+
+### Bug Fixes
+
+* point package entry points at the files tsup emits ([5024e19](https://github.com/maku85/mongoose-currency-convert-ecb/commit/5024e19161ec9263b0ec7c2b8a5cdd496355b24d))
+* support mongoose-currency-convert 0.2.x and 1.x ([a2d3cd9](https://github.com/maku85/mongoose-currency-convert-ecb/commit/a2d3cd92c5998d220297205b89d8c538da5a1175))
+
 ## [0.1.4](https://github.com/maku85/mongoose-currency-convert-ecb/compare/v0.1.3...v0.1.4) (2026-03-15)
 
 
