@@ -22,7 +22,8 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          # Trusted publishing (OIDC) needs npm >= 11.5.1, bundled from Node 24
+          node-version: 24
           registry-url: https://registry.npmjs.org/
           cache: pnpm
 
@@ -44,5 +45,3 @@ jobs:
 
       - name: Publish to npm
         run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
