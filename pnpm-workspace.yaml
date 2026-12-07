@@ -1,0 +1,5 @@
+# Security overrides for dev-only transitive dependencies (none ship in the package).
+# Selectors match only vulnerable versions, so each entry is a no-op once upstream ranges move past it.
+overrides:
+  glob@>=13.0.0 <14.0.6: ^14.0.6
+  minimatch@>=7.0.0 <11.0.8: ^11.0.8
