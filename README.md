@@ -12,7 +12,7 @@ Fetches exchange rates from the [European Central Bank (ECB) Data Portal API](ht
 ## Requirements
 
 - Node.js >= 18
-- [`mongoose-currency-convert`](https://www.npmjs.com/package/mongoose-currency-convert) (peer dependency)
+- [`mongoose-currency-convert`](https://www.npmjs.com/package/mongoose-currency-convert) 0.1.x, 0.2.x or 1.x (peer dependency; 1.x requires Node.js >= 22)
 
 ---
 

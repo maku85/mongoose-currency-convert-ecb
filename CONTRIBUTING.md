@@ -36,7 +36,7 @@ Thank you for your interest in contributing! Please follow these guidelines to h
 
 ## Extension Plugins
 - See the README for instructions on creating external rate provider plugins.
-- Export types from the base package for compatibility.
+- Do not import types from the base package: its root entry does not export them in every supported version. Mirror them locally (see `GetRateFn` in `src/types.ts`).
 
 ## License
 By contributing, you agree that your code will be released under the MIT License.
