@@ -5,7 +5,7 @@ export default defineConfig({
     index: "src/index.ts",
   },
   format: ["esm", "cjs"],
-  target: "node18",
+  target: "node22",
   dts: true,
   clean: true,
   sourcemap: true,
